@@ -34,9 +34,7 @@ From the repository root:
 .venv/bin/python code/make_head_preview.py
 ```
 
-This processes every sprite in `test/` (PNG/WebP, ignoring `reference_*`) and
-writes the full sprite with the new head stitched onto the original body:
-
+Then the result will be stored at:
 ```
 output/<name>.png
 ```
@@ -47,7 +45,7 @@ output/<name>.png
 clean/front/        moe head kit layers, front view
 clean/3per4/        moe head kit layers, three-quarter view
 test/               input sprites (PNG/WebP)
-test/overrides.json optional per-target corrections
+test/overrides.json (optional) per-target corrections
 output/             generated previews
 code/
   make_head_preview.py  main pipeline (detection, traits, alignment, hue, output)
@@ -55,13 +53,3 @@ code/
 requirements.txt    Python dependencies
 setup.sh            create the virtual environment and install dependencies
 ```
-
-### Kit layers
-
-Each view folder contains `back.png`, `head.png`, the eye variants
-(`eye round normal.png`, `eye round half.png`, `eye square normal.png`,
-`eye square half.png`, `eye closed.png`), the hair variants (`hair ...png`,
-`bangs.png`, `no bangs.png`) and the expression layers (`neutral.png`,
-`smile.png`, `happy.png`, `sad.png`). Layers are authored on a top-anchored
-256x282 base canvas; long-hair documents use a 348x503 canvas with the base
-placed at offset `(45, 22)`.
